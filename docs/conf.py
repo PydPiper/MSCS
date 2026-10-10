@@ -21,8 +21,7 @@ html_title = project
 html_theme = "alabaster"
 revealjs_static_path = ["_static"]
 
-# revealjs_style_theme = "black"
-revealjs_style_theme = "white"
+revealjs_style_theme = "black"
 revealjs_css_files = [
     "revealjs/plugin/highlight/monokai.css",
     "theme-toggle.css",

@@ -1,11 +1,87 @@
 # A Journey Along Automating the Boring Stuff
 
-<p class="title-slide-author">by Viktor Kis</p>
+:::{container}
+:name: cover-header
 
-## OMSCS
+OMSCS · PROGRAM OVERVIEW
+:::
 
 :::{container}
-:name: left-align
+:name: cover-subtitle
 
-Started in 2014 as a joint effort between GTech, Udacity and AT&T to host the first university accredited MSCS program (at a fraction of a traditional residential program cost).
+An introduction to the OMSCS program and the idea behind accessible graduate education.
 :::
+
+:::{container}
+:name: cover-footer
+
+Presented by **Viktor Kis**
+:::
+
+## Presentation Index
+
+:::{container}
+:name: index-header
+
+TABLE OF CONTENTS
+:::
+
+An overview of the program's origins, academic model, and accessible cost.
+
+::::{container}
+:name: toc-grid
+
+:::{container}
+:name: toc-card-01
+
+01
+### Program Origins
+How a three-way partnership launched in 2014.
+:::
+
+:::{container}
+:name: toc-card-02
+
+02
+### Accredited Online MSCS
+The first university-accredited MSCS program.
+:::
+
+:::{container}
+:name: toc-card-03
+
+03
+### Accessible Cost
+A fraction of the cost of a traditional residential program.
+:::
+::::
+
+## A Different Path to an MSCS
+
+:::{container}
+:name: origins-header
+
+PROGRAM ORIGINS
+:::
+
+::::{container}
+:name: content-layout
+
+:::{container}
+:name: body
+
+Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to host the first university-accredited MSCS program at a fraction of the cost of a traditional residential program.
+
+### A new model
+
+- A university-accredited graduate degree
+- Built through a partnership between academia and technology
+- Designed to make graduate education more accessible
+:::
+
+:::{container}
+:name: content-visual
+
+![An illustration of the 2014 partnership between Georgia Tech, Udacity, and AT&T to create an online MSCS program.](./_static/oms-program.svg)
+:::
+::::

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" role="img" aria-labelledby="title description">
+  <title id="title">The OMSCS founding partnership</title>
+  <desc id="description">Georgia Tech, Udacity, and AT&amp;T connected to an online MSCS program launched in 2014.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102a55"/>
+      <stop offset="1" stop-color="#071326"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67a8ff"/>
+      <stop offset="1" stop-color="#2868d8"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#2876f0" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#2876f0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="720" rx="28" fill="url(#background)"/>
+  <circle cx="675" cy="178" r="310" fill="url(#glow)"/>
+  <g fill="none" stroke="#5b9dff" stroke-opacity=".45" stroke-width="3">
+    <path d="M450 365 C570 365 570 215 680 215"/>
+    <path d="M450 365 C570 365 570 365 680 365"/>
+    <path d="M450 365 C570 365 570 515 680 515"/>
+  </g>
+  <g fill="#0d2142" stroke="#467fdb" stroke-width="2">
+    <rect x="80" y="290" width="370" height="150" rx="22"/>
+    <rect x="680" y="165" width="165" height="100" rx="18"/>
+    <rect x="680" y="315" width="165" height="100" rx="18"/>
+    <rect x="680" y="465" width="165" height="100" rx="18"/>
+  </g>
+  <circle cx="450" cy="365" r="12" fill="url(#accent)"/>
+  <text x="116" y="350" fill="#75adff" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="4">LAUNCHED</text>
+  <text x="112" y="410" fill="#f4f8ff" font-family="Segoe UI, Arial, sans-serif" font-size="66" font-weight="700">2014</text>
+  <g fill="#e4eeff" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" text-anchor="middle">
+    <text x="762" y="224">Georgia Tech</text>
+    <text x="762" y="374">Udacity</text>
+    <text x="762" y="524">AT&amp;T</text>
+  </g>
+  <text x="110" y="620" fill="#91a9cb" font-family="Segoe UI, Arial, sans-serif" font-size="21" letter-spacing="2">A PARTNERSHIP FOR ONLINE GRADUATE EDUCATION</text>
+</svg>

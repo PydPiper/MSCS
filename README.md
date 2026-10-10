@@ -5,7 +5,7 @@ This repository turns Markdown files into a browser based slide deck using Sphin
 ## Write slides
 
 Edit [`docs/index.md`](docs/index.md). The first heading is the deck title; each `##` heading starts a new slide. Use normal Markdown for text, lists, links, images, and fenced code blocks. Press the **S** key during a presentation to open speaker view and see notes.
-The deck uses a custom cobalt-blue visual theme. Use the theme button in the upper-right corner to switch between its light and dark palettes.
+The deck uses a custom cobalt-blue visual theme. Use the theme button in the upper-right corner to switch between its light and dark palettes. Its opening slides are organized as a cover, a presentation index, and a two-column text-and-image content slide.
 
 Use a MyST container to apply custom styling to a block without writing HTML:
 
