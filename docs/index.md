@@ -1,28 +1,11 @@
-# My Slides
+# A Journey Along Automating the Boring Stuff
 
-Welcome! This is the opening slide. Replace this text with your presentation title and introduction.
+<p class="title-slide-author">by Viktor Kis</p>
 
-## The big idea
+## OMSCS
 
-- Write each slide in Markdown.
-- Use headings to start new slides.
-- Navigate with the arrow keys or the on-screen controls.
+:::{container}
+:name: left-align
 
-## Add a code example
-
-```python
-def say_hello(name: str) -> str:
-    return f"Hello, {name}!"
-```
-
-## Add another slide
-
-Add another `## Heading` and its content in this file. You can also create another Markdown file and add it to the table of contents in `index.md`.
-
-## Notes
-
-For speaker notes, add a `notes` directive to the slide:
-
-```{revealjs-notes}
-These notes are visible in the Reveal.js speaker view (press S).
-```
+Started in 2014 as a joint effort between GTech, Udacity and AT&T to host the first university accredited MSCS program (at a fraction of a traditional residential program cost).
+:::

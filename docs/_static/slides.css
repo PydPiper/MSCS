@@ -1,0 +1,72 @@
+:root,
+:root[data-color-scheme="light"] {
+    --r-background-color: #f4f7fc;
+    --r-main-color: #26374f;
+    --r-heading-color: #10264b;
+    --r-heading-font: "Segoe UI", "Helvetica Neue", sans-serif;
+    --r-heading-font-weight: 700;
+    --r-main-font: "Segoe UI", "Helvetica Neue", sans-serif;
+    --r-link-color: #145bd7;
+    --r-link-color-dark: #1047ad;
+    --r-link-color-hover: #367bf0;
+    --r-selection-background-color: #a9c8ff;
+}
+
+:root[data-color-scheme="dark"] {
+    --r-background-color: #0a1730;
+    --r-main-color: #d7e3f5;
+    --r-heading-color: #f3f7ff;
+    --r-link-color: #75aaff;
+    --r-link-color-dark: #4787ef;
+    --r-link-color-hover: #a4c6ff;
+    --r-selection-background-color: #315fa8;
+}
+
+.reveal-viewport {
+    background-image:
+        radial-gradient(ellipse at 12% 8%, rgb(48 112 220 / 10%), transparent 45%),
+        linear-gradient(135deg, rgb(24 75 155 / 3%), transparent 55%);
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+    letter-spacing: -0.025em;
+}
+
+.reveal h1 {
+    text-shadow: 0 0 36px rgb(20 91 215 / 18%);
+}
+
+.reveal a {
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.16em;
+}
+
+.reveal blockquote {
+    border-left: 0.18em solid #367bf0;
+    padding-left: 0.8em;
+    box-shadow: none;
+}
+
+.reveal pre {
+    border: 1px solid rgb(54 123 240 / 30%);
+    border-radius: 0.35em;
+    box-shadow: 0 0.5em 2em rgb(10 35 75 / 12%);
+}
+
+.reveal .slides > section:first-child h1 {
+    font-size: 1.5em;
+}
+
+.reveal .title-slide-author {
+    margin-top: 1em;
+    font-size: 0.7em;
+}
+
+.reveal .slides #left-align {
+    text-align: left;
+}

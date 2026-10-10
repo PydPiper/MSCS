@@ -7,6 +7,7 @@
     }
 
     const themeDirectory = new URL(".", themeLink.href);
+    const root = document.documentElement;
     const button = document.createElement("button");
     button.className = "theme-toggle";
     button.type = "button";
@@ -16,6 +17,7 @@
 
     const updateTheme = () => {
         const nextTheme = lightMode ? "white.css" : "black.css";
+        root.dataset.colorScheme = lightMode ? "light" : "dark";
         themeLink.href = new URL(nextTheme, themeDirectory).href;
         button.textContent = lightMode ? "Dark mode" : "Light mode";
         button.setAttribute("aria-label", `Switch to ${lightMode ? "dark" : "light"} mode`);

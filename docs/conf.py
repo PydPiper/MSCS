@@ -26,6 +26,7 @@ revealjs_style_theme = "white"
 revealjs_css_files = [
     "revealjs/plugin/highlight/monokai.css",
     "theme-toggle.css",
+    "slides.css",
 ]
 revealjs_script_files = ["theme-toggle.js"]
 revealjs_script_conf = {
