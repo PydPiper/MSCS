@@ -2,6 +2,7 @@
 :root[data-color-scheme="light"] {
     --r-background-color: #f4f7fc;
     --r-main-color: #26374f;
+    --slide-muted-color: #40536d;
     --r-heading-color: #10264b;
     --r-heading-font: "Segoe UI", "Helvetica Neue", sans-serif;
     --r-heading-font-weight: 700;
@@ -15,6 +16,7 @@
 :root[data-color-scheme="dark"] {
     --r-background-color: #0a1730;
     --r-main-color: #d7e3f5;
+    --slide-muted-color: #aebdd1;
     --r-heading-color: #f3f7ff;
     --r-link-color: #75aaff;
     --r-link-color-dark: #4787ef;
@@ -128,14 +130,14 @@
 
 .reveal .slides .title-slide .rubric {
     margin: 0 0 0.45em;
-    color: #9eb0c8;
+    color: var(--slide-muted-color);
     text-align: left;
     font-size: 0.62em;
 }
 
 .reveal .slides .title-slide p {
     margin: 0;
-    color: #9eb0c8;
+    color: var(--slide-muted-color);
     text-align: left;
     font-size: 0.32em;
 }
@@ -158,7 +160,7 @@
 
 .reveal .slides > section:nth-child(2) > p {
     margin: 0 0 1.8em;
-    color: #9eb0c8;
+    color: var(--slide-muted-color);
     text-align: left;
     font-size: 0.38em;
 }
@@ -181,7 +183,7 @@
     align-items: baseline;
     padding: 0.45em 0;
     border-top: 1px solid rgb(98 160 255 / 30%);
-    color: #9eb0c8;
+    color: var(--slide-muted-color);
     font-size: 0.36em;
     counter-increment: index;
 }
@@ -220,7 +222,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
     gap: 1.5em;
-    align-items: center;
+    align-items: start;
     text-align: left;
 }
 
@@ -229,7 +231,7 @@
 }
 
 .reveal .slides .content-body {
-    color: #aebdd1;
+    color: var(--slide-muted-color);
     font-size: 0.42em;
 }
 
