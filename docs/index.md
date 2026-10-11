@@ -1,10 +1,9 @@
 # A Journey Along Automating the Boring Stuff
 
-:::{container}
-:name: cover-header
+```{slide-header}
 
-OMSCS · PROGRAM OVERVIEW
-:::
+OMSCS
+```
 
 :::{container}
 :name: cover-subtitle
@@ -20,11 +19,10 @@ Presented by **Viktor Kis**
 
 ## Presentation Index
 
-:::{container}
-:name: index-header
+```{slide-header}
 
 TABLE OF CONTENTS
-:::
+```
 
 An overview of the program's origins, academic model, and accessible cost.
 
@@ -58,11 +56,10 @@ A fraction of the cost of a traditional residential program.
 
 ## A Different Path to an MSCS
 
-:::{container}
-:name: origins-header
+```{slide-header}
 
 PROGRAM ORIGINS
-:::
+```
 
 ```{content-slide}
 Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to host the first university-accredited MSCS program at a fraction of the cost of a traditional residential program.
@@ -80,11 +77,10 @@ Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to hos
 
 ## A Different Path to an MSCS
 
-:::{container}
-:name: text-only-header
+```{slide-header}
 
 PROGRAM OVERVIEW
-:::
+```
 
 ```{content-slide}
 Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to host the first university-accredited MSCS program at a fraction of the cost of a traditional residential program.

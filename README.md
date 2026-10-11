@@ -17,6 +17,14 @@ This paragraph is left-aligned.
 :::
 ```
 
+Use `slide-header` for the small header label above a slide title. Headers share the same styling, so no `:name:` option is needed:
+
+````md
+```{slide-header}
+PROGRAM ORIGINS
+```
+````
+
 Use a `content-slide` directive for a Markdown body with an optional vertical stack of images. Write each image as a standalone Markdown image; omit them for a full-width text slide:
 
 ````md

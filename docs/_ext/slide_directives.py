@@ -2,6 +2,16 @@ from docutils import nodes
 from sphinx.util.docutils import SphinxDirective
 
 
+class SlideHeaderDirective(SphinxDirective):
+    has_content = True
+    parse_content = True
+
+    def run(self) -> list[nodes.Node]:
+        header = nodes.container(classes=["slide-header"])
+        self.state.nested_parse(self.content, self.content_offset, header)
+        return [header]
+
+
 def extract_images(body: nodes.container) -> list[nodes.image]:
     images = []
     for child in list(body.children):
@@ -48,5 +58,6 @@ class ContentSlideDirective(SphinxDirective):
 
 
 def setup(app):
+    app.add_directive("slide-header", SlideHeaderDirective)
     app.add_directive("content-slide", ContentSlideDirective)
     return {"version": "1.0"}
