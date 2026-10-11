@@ -1,4 +1,8 @@
 from datetime import date
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).parent / "_ext"))
 
 project = "My Slides"
 author = ""
@@ -9,6 +13,7 @@ extensions = [
     "myst_parser",
     "sphinx_revealjs",
     "sphinx.ext.githubpages",
+    "slide_directives",
 ]
 
 root_doc = "index"

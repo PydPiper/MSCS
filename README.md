@@ -17,7 +17,16 @@ This paragraph is left-aligned.
 :::
 ```
 
-The built-in `container` directive accepts `:name:` rather than `:class:`; target that name as an ID in `slides.css`.
+Use a `content-slide` directive for a Markdown body with an optional vertical stack of images. Write each image as a standalone Markdown image; omit them for a full-width text slide:
+
+````md
+```{content-slide}
+Write the slide body with normal Markdown.
+
+![First image description](./_static/example-1.svg)
+![Second image description](./_static/example-2.svg)
+```
+````
 
 Keep each slide as a `##` section in `docs/index.md`; you can split a large deck into additional Markdown files as the project grows.
 
@@ -28,7 +37,7 @@ python -m pip install .
 sphinx-build -b revealjs docs docs/_build/revealjs
 ```
 
-Open `docs/_build/revealjs/index.html` in a browser. On Windows PowerShell, use `python -m pip install .` and `python -m sphinx -b revealjs docs docs/_build/revealjs`.
+Open `docs/_build/revealjs/index.html` in a browser. On Windows PowerShell, use `python -m pip install .` and `python -m sphinx -b revealjs docs docs/_build/revealjs`. Some browsers restrict Reveal.js speaker view (`S`) when opened from `file://`, but the slides and local images can still be viewed directly.
 
 ## Publish with GitHub Pages
 

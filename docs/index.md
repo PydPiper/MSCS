@@ -64,12 +64,7 @@ A fraction of the cost of a traditional residential program.
 PROGRAM ORIGINS
 :::
 
-::::{container}
-:name: content-layout
-
-:::{container}
-:name: body
-
+```{content-slide}
 Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to host the first university-accredited MSCS program at a fraction of the cost of a traditional residential program.
 
 ### A new model
@@ -77,11 +72,26 @@ Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to hos
 - A university-accredited graduate degree
 - Built through a partnership between academia and technology
 - Designed to make graduate education more accessible
-:::
-
-:::{container}
-:name: content-visual
 
 ![An illustration of the 2014 partnership between Georgia Tech, Udacity, and AT&T to create an online MSCS program.](./_static/oms-program.svg)
+![An illustration of the 2014 partnership between Georgia Tech, Udacity, and AT&T to create an online MSCS program.](./_static/oms-program.svg)
+![An illustration of the 2014 partnership between Georgia Tech, Udacity, and AT&T to create an online MSCS program.](./_static/oms-program.svg)
+```
+
+## A Different Path to an MSCS
+
+:::{container}
+:name: text-only-header
+
+PROGRAM OVERVIEW
 :::
-::::
+
+```{content-slide}
+Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to host the first university-accredited MSCS program at a fraction of the cost of a traditional residential program.
+
+### A new model
+
+- A university-accredited graduate degree
+- Built through a partnership between academia and technology
+- Designed to make graduate education more accessible
+```
