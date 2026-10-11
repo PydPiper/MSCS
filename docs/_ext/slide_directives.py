@@ -1,13 +1,17 @@
 from docutils import nodes
+from docutils.parsers.rst import directives
+from sphinx.errors import SphinxError
 from sphinx.util.docutils import SphinxDirective
 
 
 class SlideHeaderDirective(SphinxDirective):
     has_content = True
+    option_spec = {"name": directives.unchanged}
     parse_content = True
 
     def run(self) -> list[nodes.Node]:
         header = nodes.container(classes=["slide-header"])
+        self.add_name(header)
         self.state.nested_parse(self.content, self.content_offset, header)
         return [header]
 
@@ -64,6 +68,25 @@ class IndexSlideDirective(SphinxDirective):
     def run(self) -> list[nodes.Node]:
         index = nodes.container(classes=["index-list"])
         self.state.nested_parse(self.content, self.content_offset, index)
+
+        if len(index.children) != 1 or not isinstance(
+            index.children[0], nodes.enumerated_list
+        ):
+            raise SphinxError("index-slide content must be one numbered Markdown list")
+
+        for number, item in enumerate(index.children[0].children, start=1):
+            if not isinstance(item, nodes.list_item) or not item.children:
+                raise SphinxError("each index-slide entry must have a title paragraph")
+            title = item.children[0]
+            if not isinstance(title, nodes.paragraph) or not title.children:
+                raise SphinxError("each index-slide entry must start with a title paragraph")
+
+            link = nodes.reference("", "", refuri=f"#index-{number}")
+            for child in list(title.children):
+                title.remove(child)
+                link += child
+            title += link
+
         return [index]
 
 

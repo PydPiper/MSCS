@@ -23,6 +23,7 @@ Presented by **Viktor Kis**
 
 TABLE OF CONTENTS
 ```
+
 ```{index-slide}
 1. **Program Origins**
 
@@ -31,10 +32,6 @@ TABLE OF CONTENTS
 2. **Accredited Online MSCS**
 
    The first university-accredited MSCS program.
-
-3. **Accessible Cost**
-
-   A fraction of the cost of a traditional residential program.
 ```
 
 ## A Different Path to an MSCS
@@ -61,6 +58,7 @@ Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to hos
 ## A Different Path to an MSCS
 
 ```{slide-header}
+:name: index-2
 
 PROGRAM OVERVIEW
 ```

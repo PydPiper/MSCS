@@ -149,6 +149,16 @@
     font-weight: 700;
 }
 
+.reveal .slides .index-list a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.reveal .slides .index-list a:hover {
+    text-decoration: underline;
+    text-decoration-color: #62a0ff;
+}
+
 .reveal .slides .index-list li p + p {
     grid-column: 2;
     margin-top: 0.2em;

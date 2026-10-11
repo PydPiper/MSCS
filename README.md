@@ -17,15 +17,17 @@ This paragraph is left-aligned.
 :::
 ```
 
-Use `slide-header` for the small header label above a slide title. Headers share the same styling, so no `:name:` option is needed:
+Use `slide-header` for the small header label above a slide title. Add a `:name:` when an index entry should link to that slide; index entries use names in the form `index-1`, `index-2`, and so on:
 
 ````md
 ```{slide-header}
+:name: index-1
+
 PROGRAM ORIGINS
 ```
 ````
 
-Use `index-slide` for a vertically stacked presentation index. Write each entry as a numbered Markdown list item, with the title bolded and the description in a following paragraph:
+Use `index-slide` for a vertically stacked presentation index. Each numbered Markdown list item becomes a link to the matching `slide-header` name. Bold the title and put its description in a following paragraph:
 
 ````md
 ```{index-slide}
