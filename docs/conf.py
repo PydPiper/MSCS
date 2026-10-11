@@ -32,7 +32,7 @@ revealjs_css_files = [
     "theme-toggle.css",
     "slides.css",
 ]
-revealjs_script_files = ["theme-toggle.js"]
+revealjs_script_files = ["theme-toggle.js", "slide-fit.js"]
 revealjs_script_conf = {
     "controls": True,
     "progress": True,
