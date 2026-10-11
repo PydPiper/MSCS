@@ -23,36 +23,19 @@ Presented by **Viktor Kis**
 
 TABLE OF CONTENTS
 ```
+```{index-slide}
+1. **Program Origins**
 
-An overview of the program's origins, academic model, and accessible cost.
+   How a three-way partnership launched in 2014.
 
-::::{container}
-:name: toc-grid
+2. **Accredited Online MSCS**
 
-:::{container}
-:name: toc-card-01
+   The first university-accredited MSCS program.
 
-01
-### Program Origins
-How a three-way partnership launched in 2014.
-:::
+3. **Accessible Cost**
 
-:::{container}
-:name: toc-card-02
-
-02
-### Accredited Online MSCS
-The first university-accredited MSCS program.
-:::
-
-:::{container}
-:name: toc-card-03
-
-03
-### Accessible Cost
-A fraction of the cost of a traditional residential program.
-:::
-::::
+   A fraction of the cost of a traditional residential program.
+```
 
 ## A Different Path to an MSCS
 

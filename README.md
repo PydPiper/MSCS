@@ -25,6 +25,20 @@ PROGRAM ORIGINS
 ```
 ````
 
+Use `index-slide` for a vertically stacked presentation index. Write each entry as a numbered Markdown list item, with the title bolded and the description in a following paragraph:
+
+````md
+```{index-slide}
+1. **Program Origins**
+
+   How a three-way partnership launched in 2014.
+
+2. **Accredited Online MSCS**
+
+   The first university-accredited MSCS program.
+```
+````
+
 Use a `content-slide` directive for a Markdown body with an optional vertical stack of images. Write each image as a standalone Markdown image; omit them for a full-width text slide:
 
 ````md

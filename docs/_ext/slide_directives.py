@@ -57,7 +57,18 @@ class ContentSlideDirective(SphinxDirective):
         return [layout]
 
 
+class IndexSlideDirective(SphinxDirective):
+    has_content = True
+    parse_content = True
+
+    def run(self) -> list[nodes.Node]:
+        index = nodes.container(classes=["index-list"])
+        self.state.nested_parse(self.content, self.content_offset, index)
+        return [index]
+
+
 def setup(app):
     app.add_directive("slide-header", SlideHeaderDirective)
     app.add_directive("content-slide", ContentSlideDirective)
+    app.add_directive("index-slide", IndexSlideDirective)
     return {"version": "1.0"}

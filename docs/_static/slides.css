@@ -111,32 +111,47 @@
     font-size: 0.38em;
 }
 
-.reveal .slides #toc-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.1em 1.6em;
+.reveal .slides .index-list {
     text-align: left;
 }
 
-.reveal .slides [id^="toc-card-"] {
-    min-height: 5.2em;
-    padding: 0.25em 0.1em;
+.reveal .slides .index-list ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: index;
+}
+
+.reveal .slides .index-list li {
+    display: grid;
+    grid-template-columns: 2em minmax(0, 1fr);
+    gap: 0.5em;
+    align-items: baseline;
+    padding: 0.45em 0;
     border-top: 1px solid rgb(98 160 255 / 30%);
     color: #9eb0c8;
-    font-size: 0.34em;
+    font-size: 0.36em;
+    counter-increment: index;
 }
 
-.reveal .slides [id^="toc-card-"] h3 {
-    margin: 0.25em 0;
-    color: var(--r-heading-color);
-    font-size: 1.15em;
-}
-
-.reveal .slides [id^="toc-card-"] > p:first-child {
+.reveal .slides .index-list li::before {
+    content: counter(index, decimal-leading-zero);
     color: #62a0ff;
     font-weight: 700;
-    font-size: 1.3em;
-    line-height: 1.2;
+}
+
+.reveal .slides .index-list li p {
+    margin: 0;
+}
+
+.reveal .slides .index-list li p:first-child {
+    color: var(--r-heading-color);
+    font-weight: 700;
+}
+
+.reveal .slides .index-list li p + p {
+    grid-column: 2;
+    margin-top: 0.2em;
 }
 
 .reveal .slides .content-layout {
