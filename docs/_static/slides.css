@@ -69,12 +69,55 @@
     position: absolute;
     top: 0;
     left: 0;
+    right: 0;
+    width: 100%;
+    box-sizing: border-box;
     margin: 0 0 0.5em;
     color: #62a0ff;
     font-size: 0.28em;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-align: left;
+}
+
+.reveal .slides .slide-header .home-link-wrapper {
+    position: absolute;
+    top: -0.2em;
+    right: 0;
+    margin: 0;
+}
+
+.reveal .slides .slide-header .home-link {
+    display: grid;
+    width: 2em;
+    height: 2em;
+    place-items: center;
+    border: 1px solid rgb(98 160 255 / 45%);
+    border-radius: 50%;
+    color: #62a0ff;
+    font-family: "Segoe UI Symbol", sans-serif;
+    font-size: 1.35em;
+    line-height: 1;
+    text-decoration: none;
+    letter-spacing: 0;
+    text-indent: -10000px;
+    overflow: hidden;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.reveal .slides .slide-header .home-link::before {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    content: "\2302";
+    text-indent: 0;
+}
+
+.reveal .slides .slide-header .home-link:hover,
+.reveal .slides .slide-header .home-link:focus-visible {
+    background: #62a0ff;
+    color: #0a1730;
 }
 
 .reveal .slides > section:first-child #cover-subtitle {

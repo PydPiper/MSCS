@@ -17,7 +17,7 @@ This paragraph is left-aligned.
 :::
 ```
 
-Use `slide-header` for the small header label above a slide title. Add a `:name:` when an index entry should link to that slide; index entries use names in the form `index-1`, `index-2`, and so on:
+Use `slide-header` for the small header label above a slide title. Each header includes a home button linking to the header named `index`. Give the presentation index header `:name: index`; add names such as `index-1`, `index-2`, and so on for topic slides that should be linked from the index:
 
 ````md
 ```{slide-header}

@@ -13,6 +13,16 @@ class SlideHeaderDirective(SphinxDirective):
         header = nodes.container(classes=["slide-header"])
         self.add_name(header)
         self.state.nested_parse(self.content, self.content_offset, header)
+        home_link = nodes.reference(
+            "",
+            "Home",
+            refuri="#index",
+            classes=["home-link"],
+            **{"aria-label": "Back to presentation index", "title": "Back to index"},
+        )
+        home_link_paragraph = nodes.paragraph(classes=["home-link-wrapper"])
+        home_link_paragraph += home_link
+        header += home_link_paragraph
         return [header]
 
 

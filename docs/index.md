@@ -20,6 +20,7 @@ Presented by **Viktor Kis**
 ## Presentation Index
 
 ```{slide-header}
+:name: index
 
 TABLE OF CONTENTS
 ```
@@ -37,6 +38,7 @@ TABLE OF CONTENTS
 ## A Different Path to an MSCS
 
 ```{slide-header}
+:name: index-1
 
 PROGRAM ORIGINS
 ```
