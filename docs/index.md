@@ -1,6 +1,6 @@
 # A Journey Along Automating the Boring Stuff
 
-```{title-slide}
+```{slide-title}
 ## An introduction to the OMSCS program and the idea behind accessible graduate education.
 
 Presented by **Viktor Kis**
@@ -15,7 +15,7 @@ Presented by **Viktor Kis**
 TABLE OF CONTENTS
 ```
 
-```{index-slide}
+```{slide-index}
 1. **Program Origins**
 
    How a three-way partnership launched in 2014.
@@ -33,7 +33,7 @@ TABLE OF CONTENTS
 PROGRAM ORIGINS
 ```
 
-```{content-slide}
+```{slide-main}
 Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to host the first university-accredited MSCS program at a fraction of the cost of a traditional residential program.
 
 ### A new model
@@ -55,7 +55,7 @@ Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to hos
 PROGRAM OVERVIEW
 ```
 
-```{content-slide}
+```{slide-main}
 Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to host the first university-accredited MSCS program at a fraction of the cost of a traditional residential program.
 
 ### A new model

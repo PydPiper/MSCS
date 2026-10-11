@@ -27,22 +27,22 @@ PROGRAM ORIGINS
 ```
 ````
 
-Use `title-slide` for the cover's subtitle and supporting text. The slide title remains the `#` heading; use `##` for the subtitle and regular Markdown paragraphs for smaller text:
+Use `slide-title` for the cover's subtitle and supporting text. The slide title remains the `#` heading; use `##` for the subtitle and regular Markdown paragraphs for smaller text:
 
 ````md
 # A Journey Along Automating the Boring Stuff
 
-```{title-slide}
+```{slide-title}
 ## An introduction to the OMSCS program and the idea behind accessible graduate education.
 
 Presented by **Viktor Kis**
 ```
 ````
 
-Use `index-slide` for a vertically stacked presentation index. Each numbered Markdown list item becomes a link to the matching `slide-header` name. Bold the title and put its description in a following paragraph:
+Use `slide-index` for a vertically stacked presentation index. Each numbered Markdown list item becomes a link to the matching `slide-header` name. Bold the title and put its description in a following paragraph:
 
 ````md
-```{index-slide}
+```{slide-index}
 1. **Program Origins**
 
    How a three-way partnership launched in 2014.
@@ -53,10 +53,10 @@ Use `index-slide` for a vertically stacked presentation index. Each numbered Mar
 ```
 ````
 
-Use a `content-slide` directive for a Markdown body with an optional vertical stack of images. Write each image as a standalone Markdown image; omit them for a full-width text slide:
+Use `slide-main` for a Markdown body with an optional vertical stack of images. Write each image as a standalone Markdown image; omit them for a full-width text slide:
 
 ````md
-```{content-slide}
+```{slide-main}
 Write the slide body with normal Markdown.
 
 ![First image description](./_static/example-1.svg)

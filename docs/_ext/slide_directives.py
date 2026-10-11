@@ -48,7 +48,7 @@ def extract_images(body: nodes.container) -> list[nodes.image]:
     return images
 
 
-class ContentSlideDirective(SphinxDirective):
+class SlideMainDirective(SphinxDirective):
     has_content = True
     parse_content = True
 
@@ -71,17 +71,17 @@ class ContentSlideDirective(SphinxDirective):
         return [layout]
 
 
-class TitleSlideDirective(SphinxDirective):
+class SlideTitleDirective(SphinxDirective):
     has_content = True
     parse_content = True
 
     def run(self) -> list[nodes.Node]:
-        content = nodes.container(classes=["title-slide"])
+        content = nodes.container(classes=["slide-title"])
         self.state.nested_parse(self.content, self.content_offset, content)
         return [content]
 
 
-class IndexSlideDirective(SphinxDirective):
+class SlideIndexDirective(SphinxDirective):
     has_content = True
     parse_content = True
 
@@ -92,14 +92,14 @@ class IndexSlideDirective(SphinxDirective):
         if len(index.children) != 1 or not isinstance(
             index.children[0], nodes.enumerated_list
         ):
-            raise SphinxError("index-slide content must be one numbered Markdown list")
+            raise SphinxError("slide-index content must be one numbered Markdown list")
 
         for number, item in enumerate(index.children[0].children, start=1):
             if not isinstance(item, nodes.list_item) or not item.children:
-                raise SphinxError("each index-slide entry must have a title paragraph")
+                raise SphinxError("each slide-index entry must have a title paragraph")
             title = item.children[0]
             if not isinstance(title, nodes.paragraph) or not title.children:
-                raise SphinxError("each index-slide entry must start with a title paragraph")
+                raise SphinxError("each slide-index entry must start with a title paragraph")
 
             link = nodes.reference("", "", refuri=f"#index-{number}")
             for child in list(title.children):
@@ -112,7 +112,7 @@ class IndexSlideDirective(SphinxDirective):
 
 def setup(app):
     app.add_directive("slide-header", SlideHeaderDirective)
-    app.add_directive("title-slide", TitleSlideDirective)
-    app.add_directive("content-slide", ContentSlideDirective)
-    app.add_directive("index-slide", IndexSlideDirective)
+    app.add_directive("slide-title", SlideTitleDirective)
+    app.add_directive("slide-main", SlideMainDirective)
+    app.add_directive("slide-index", SlideIndexDirective)
     return {"version": "1.0"}
