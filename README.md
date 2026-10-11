@@ -27,6 +27,18 @@ PROGRAM ORIGINS
 ```
 ````
 
+Use `title-slide` for the cover's subtitle and supporting text. The slide title remains the `#` heading; use `##` for the subtitle and regular Markdown paragraphs for smaller text:
+
+````md
+# A Journey Along Automating the Boring Stuff
+
+```{title-slide}
+## An introduction to the OMSCS program and the idea behind accessible graduate education.
+
+Presented by **Viktor Kis**
+```
+````
+
 Use `index-slide` for a vertically stacked presentation index. Each numbered Markdown list item becomes a link to the matching `slide-header` name. Bold the title and put its description in a following paragraph:
 
 ````md

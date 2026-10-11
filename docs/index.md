@@ -1,21 +1,11 @@
 # A Journey Along Automating the Boring Stuff
 
-```{slide-header}
-
-OMSCS
-```
-
-:::{container}
-:name: cover-subtitle
-
-An introduction to the OMSCS program and the idea behind accessible graduate education.
-:::
-
-:::{container}
-:name: cover-footer
+```{title-slide}
+## An introduction to the OMSCS program and the idea behind accessible graduate education.
 
 Presented by **Viktor Kis**
-:::
+
+```
 
 ## Presentation Index
 

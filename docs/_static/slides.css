@@ -120,19 +120,28 @@
     color: #0a1730;
 }
 
-.reveal .slides > section:first-child #cover-subtitle {
+.reveal .slides .title-slide {
     max-width: 34em;
+    margin: 0;
+    text-align: left;
+}
+
+.reveal .slides .title-slide .rubric {
+    margin: 0 0 0.45em;
+    color: #9eb0c8;
+    text-align: left;
+    font-size: 0.62em;
+}
+
+.reveal .slides .title-slide p {
     margin: 0;
     color: #9eb0c8;
     text-align: left;
-    font-size: 0.55em;
+    font-size: 0.32em;
 }
 
-.reveal .slides > section:first-child #cover-footer {
-    margin: 1.4em 0 0;
-    color: #9eb0c8;
-    text-align: left;
-    font-size: 0.32em;
+.reveal .slides .title-slide p + p {
+    margin-top: 1.2em;
 }
 
 .reveal .slides > section:nth-child(2) {
