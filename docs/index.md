@@ -1,7 +1,7 @@
-# A Journey Along Automating the Boring Stuff
+# Masters in CS - GTech
 
 ```{slide-title}
-## An introduction to the OMSCS program and the idea behind accessible graduate education.
+## An introduction and brief overview of the OMSCS program.
 
 Presented by **Viktor Kis**
 
@@ -18,14 +18,14 @@ TABLE OF CONTENTS
 ```{slide-index}
 1. **Program Origins**
 
-   How a three-way partnership launched in 2014.
+   How a three-way partnership ended up dominating the OMSCS scene.
 
-2. **Accredited Online MSCS**
+2. **AI Fundamentals**
 
-   The first university-accredited MSCS program.
+   An overview of the basics.
 ```
 
-## A Different Path to an MSCS
+## The Raise of Online Masters Programs
 
 ```{slide-header}
 :name: index-1
@@ -48,23 +48,28 @@ Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to hos
 - 2024 10th anniversary (same year I graduated!) with over 10,000 graduates in total
 
 
-![alt text](image.png)
+![alt text](imgs/image.png)
 ```
 
-## A Different Path to an MSCS
+## AI vs ML vs DL vs RL
 
 ```{slide-header}
 :name: index-2
 
-PROGRAM OVERVIEW
+AI Fundamentals
 ```
 
-```{slide-main}
-Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to host the first university-accredited MSCS program at a fraction of the cost of a traditional residential program.
+```{slide-grid}
+:grid: 1x1
 
-### A new model
+![alt text](imgs/image-1.png)
 
-- A university-accredited graduate degree
-- Built through a partnership between academia and technology
-- Designed to make graduate education more accessible
+AI - A means to arrive at a “solution” without explicit instructions
+
+ML - (AI definition plus) building artifacts that learn from experience
+
+DL - (AI+ML definition plus) multi-layer which learns feature extraction (throw a lot data at it)
+
+RL - (AI+ML plus) goal-oriented learning (exploration vs exploitation)
+
 ```

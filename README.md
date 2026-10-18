@@ -64,6 +64,27 @@ Write the slide body with normal Markdown.
 ```
 ````
 
+Use `slide-grid` to arrange image and/or text cells in a page-filling grid. Set `:grid:` to `ROWSxCOLUMNS`, then separate each cell with a Markdown horizontal rule (`---`). Put a standalone image before any text in a cell to have the image use the upper portion of that cell:
+
+````md
+```{slide-grid}
+:grid: 1x3
+
+![First image](./_static/example-1.svg)
+Text below the first image.
+
+---
+
+![Second image](./_static/example-2.svg)
+
+---
+
+This text-only cell will shrink its font only if needed to fit.
+```
+````
+
+The number of cells must match the row and column count. Image-only cells scale the image to fit while preserving its aspect ratio; cells with an image and text reserve space for both.
+
 Keep each slide as a `##` section in `docs/index.md`; you can split a large deck into additional Markdown files as the project grows.
 
 ## Preview locally

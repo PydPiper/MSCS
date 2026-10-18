@@ -7,12 +7,18 @@
             return;
         }
 
-        body.style.fontSize = "";
-        const layoutTop = layout.getBoundingClientRect().top;
-        const availableHeight = slides.getBoundingClientRect().bottom - layoutTop - 32;
-        const baseFontSize = Number.parseFloat(getComputedStyle(body).fontSize);
+        fitText(body, slides.getBoundingClientRect().bottom - layout.getBoundingClientRect().top - 32);
+    };
 
-        if (availableHeight <= 0 || body.getBoundingClientRect().height <= availableHeight) {
+    const fitText = (body, availableHeight, constrained = false) => {
+        body.style.fontSize = "";
+        const baseFontSize = Number.parseFloat(getComputedStyle(body).fontSize);
+        const fits = () =>
+            constrained
+                ? body.scrollHeight <= body.clientHeight
+                : body.getBoundingClientRect().height <= availableHeight;
+
+        if (availableHeight <= 0 || fits()) {
             return;
         }
 
@@ -24,7 +30,7 @@
             const fontSize = (low + high) / 2;
             body.style.fontSize = `${fontSize}px`;
 
-            if (body.getBoundingClientRect().height <= availableHeight) {
+            if (fits()) {
                 bestFit = fontSize;
                 low = fontSize;
             } else {
@@ -33,17 +39,41 @@
         }
 
         body.style.fontSize = `${bestFit}px`;
-        if (body.getBoundingClientRect().height > availableHeight) {
+        if (!fits()) {
             console.warn("Slide text still exceeds the available height at its minimum size.");
         }
+    };
+
+    const fitGrid = (layout) => {
+        const slides = layout.closest(".slides");
+        if (!slides) {
+            return;
+        }
+
+        const slidesRect = slides.getBoundingClientRect();
+        const scale = slidesRect.height / slides.offsetHeight;
+        const availableHeight =
+            (slidesRect.bottom - layout.getBoundingClientRect().top) / scale - 32;
+        if (!Number.isFinite(scale) || scale <= 0 || availableHeight <= 0) {
+            return;
+        }
+
+        layout.style.height = `${availableHeight}px`;
+        layout.querySelectorAll(".slide-grid-cell-body").forEach((body) => {
+            fitText(body, body.clientHeight, true);
+        });
     };
 
     const fitCurrentSlide = () => {
         const slide = window.Reveal?.getCurrentSlide();
         const layout = slide?.querySelector(".content-layout");
+        const grid = slide?.querySelector(".slide-grid");
 
         if (layout) {
             fitContent(layout);
+        }
+        if (grid) {
+            fitGrid(grid);
         }
     };
 

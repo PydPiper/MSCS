@@ -1,3 +1,5 @@
+import re
+
 from docutils import nodes
 from docutils.parsers.rst import directives
 from sphinx.errors import SphinxError
@@ -71,6 +73,87 @@ class SlideMainDirective(SphinxDirective):
         return [layout]
 
 
+class SlideGridDirective(SphinxDirective):
+    has_content = True
+    option_spec = {"grid": directives.unchanged_required}
+    parse_content = True
+
+    def run(self) -> list[nodes.Node]:
+        match = re.fullmatch(r"\s*(\d+)\s*x\s*(\d+)\s*", self.options["grid"])
+        if match is None:
+            raise SphinxError("slide-grid :grid: must be formatted as ROWSxCOLUMNS, e.g. 1x3")
+
+        rows, columns = (int(value) for value in match.groups())
+        if rows < 1 or columns < 1:
+            raise SphinxError("slide-grid :grid: row and column counts must be positive")
+
+        cells: list[list[nodes.Node]] = [[]]
+        parsed_content = nodes.container()
+        self.state.nested_parse(self.content, self.content_offset, parsed_content)
+
+        for child in parsed_content.children:
+            if isinstance(child, nodes.transition):
+                if not cells[-1]:
+                    raise SphinxError("slide-grid cells must not be empty")
+                cells.append([])
+            else:
+                cells[-1].append(child)
+
+        if not cells[-1]:
+            raise SphinxError("slide-grid cells must not be empty")
+
+        expected_cells = rows * columns
+        if len(cells) != expected_cells:
+            raise SphinxError(
+                f"slide-grid :grid: {rows}x{columns} requires exactly "
+                f"{expected_cells} cells separated by ---; found {len(cells)}"
+            )
+
+        grid = nodes.container(
+            classes=["slide-grid"],
+            **{
+                "style": (
+                    f"--slide-grid-columns: {columns}; "
+                    f"--slide-grid-rows: {rows};"
+                )
+            },
+        )
+        for cell_content in cells:
+            body = nodes.container()
+            for child in cell_content:
+                body += child
+
+            images = extract_images(body)
+            has_inline_images = any(
+                isinstance(item, nodes.image) for item in body.findall(nodes.image)
+            )
+            has_images = bool(images) or has_inline_images
+            has_text = bool(body.children)
+            classes = ["slide-grid-cell"]
+            if has_images and has_text:
+                classes.append("slide-grid-cell-has-image")
+            elif has_images:
+                classes.append("slide-grid-cell-image-only")
+            else:
+                classes.append("slide-grid-cell-text-only")
+
+            cell = nodes.container(classes=classes)
+            if images:
+                visual = nodes.container(classes=["slide-grid-cell-visual"])
+                for image in images:
+                    visual += image
+                cell += visual
+            if has_text:
+                text = nodes.container(classes=["slide-grid-cell-body"])
+                for child in list(body.children):
+                    body.remove(child)
+                    text += child
+                cell += text
+            grid += cell
+
+        return [grid]
+
+
 class SlideTitleDirective(SphinxDirective):
     has_content = True
     parse_content = True
@@ -114,5 +197,6 @@ def setup(app):
     app.add_directive("slide-header", SlideHeaderDirective)
     app.add_directive("slide-title", SlideTitleDirective)
     app.add_directive("slide-main", SlideMainDirective)
+    app.add_directive("slide-grid", SlideGridDirective)
     app.add_directive("slide-index", SlideIndexDirective)
     return {"version": "1.0"}
