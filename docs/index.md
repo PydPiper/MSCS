@@ -259,7 +259,7 @@ Genetic Algorithms work by spawning a bunch of random children, then performing 
 
 ````{slide-main}
 
-$x' = x - l * \grad f(x)$
+Gradient Descent boils down to a simple equations: $x' = x - \eta \nabla f(x)$ where the input $x$ is updated by the gradient (1st order partial derivative of the function f with respect to x) multiplied by some learning rate $\eta$.
 
 ```python
 import math
@@ -315,5 +315,4 @@ step 100: x=-1.5707, sin(x)=-1.000000
 ```{slide-main}
 
 ```
-
 
