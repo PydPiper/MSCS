@@ -25,6 +25,39 @@ TABLE OF CONTENTS
    An overview of the basics.
 ```
 
+## Preface - What led up to OMSCS
+
+```{slide-grid}
+:grid: 1x2
+
+
+
+- I graduated in with a Mechanical Engineering degree in 2011
+- CAS Effectivity lookup (VBA)
+- Early mockup of DE digital thread (NAME)
+- Laminate family checker (VBA)
+- UW Python Cert 2017 (started in 2010)
+- FEADMSNF (FEADMS neutral file writer - Jim Walsh philosophy)
+- npy - Nastran Pre/Post
+- pylightxl OSS (PyCon US and PythonBytes.FM featured)
+- pySDIO - IAS/FEADMS file format
+- NMA modular analysis templates (explicit bite size checks parallel run on HPC)
+- PISE Member
+
+---
+
+- PVM rewrite from VBA to python (Erik Philips)
+- flexifast batch post processor (737 pickle fork)
+- AIME 2.0 Simulation Processes Data Management (SPDM)
+- FEATEC CATIA VBA tools (flexifast input writer, model compare, batch stp export)
+- X66/PBL/FEATEC Loaded - Generic FEM post processor (GPFORCE, VMTs, Section Prop)
+- Parametric Single Pin Join Abaqus builder (generic, enabled FLE copy)
+- Deployed Edges
+- FEATHERS 2.0 advisor/reviewer
+
+```
+
+
 ## The Raise of Online Masters Programs
 
 ```{slide-header}
