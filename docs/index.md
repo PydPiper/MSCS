@@ -98,8 +98,7 @@ Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to hos
 AI Fundamentals
 ```
 
-```{slide-grid}
-:grid: 1x1
+```{slide-main}
 
 ![alt text](imgs/image-1.png)
 
@@ -228,7 +227,8 @@ Fixes:
 
 Inspired by metallurgy—where heating metal lets its atoms move freely and slowly cooling it lets them settle into a strong, low-energy crystalline state. For minimization:
 
-- Always accept a move that reduces energy: $\Delta E < 0$.
+- Always accept a move that reduces energy:  
+$\Delta E < 0$.
 - For a move that increases energy ($\Delta E > 0$), accept it with probability $P = e^{-\Delta E/T}$.
 
 ![alt text](imgs/image-10.png)
@@ -249,6 +249,9 @@ Very similar to Hill Climb with First Choice Climb but for all steps that gets p
 
 ```{slide-main}
 
+Genetic Algorithms work by spawning a bunch of random children, then performing a cross-over followed by some genetic mutation to yield new children to evolve from. There is a fitness function which measures how likely the child should survive until a solution is reached.
 
+![alt text](imgs/image-9.png)
 
 ```
+
