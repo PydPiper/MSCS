@@ -30,13 +30,11 @@ TABLE OF CONTENTS
 ```{slide-grid}
 :grid: 1x2
 
-
-
 - I graduated in with a Mechanical Engineering degree in 2011
 - CAS Effectivity lookup (VBA)
 - Early mockup of DE digital thread (NAME)
 - Laminate family checker (VBA)
-- UW Python Cert 2017 (started in 2010)
+- **UW Python Cert 2017 (started in 2010)**
 - FEADMSNF (FEADMS neutral file writer - Jim Walsh philosophy)
 - npy - Nastran Pre/Post
 - pylightxl OSS (PyCon US and PythonBytes.FM featured)
@@ -46,6 +44,7 @@ TABLE OF CONTENTS
 
 ---
 
+- **OMSCS started in 2021**
 - PVM rewrite from VBA to python (Erik Philips)
 - flexifast batch post processor (737 pickle fork)
 - AIME 2.0 Simulation Processes Data Management (SPDM)
@@ -57,6 +56,13 @@ TABLE OF CONTENTS
 
 ```
 
+## The Motivation Behind OMSCS
+
+```{slide-main}
+- Benefits of Mech/Aero MS at Boeing vs value of CS
+- Cross-pollination of concepts/theories
+- The challenge
+```
 
 ## The Raise of Online Masters Programs
 
@@ -104,5 +110,137 @@ ML - (AI definition plus) building artifacts that learn from experience
 DL - (AI+ML definition plus) multi-layer which learns feature extraction (throw a lot data at it)
 
 RL - (AI+ML plus) goal-oriented learning (exploration vs exploitation)
+
+```
+
+## CS6515 AI - Search
+
+```{slide-grid}
+:grid: 1x2
+
+Before talking about AI algorithms we should level set how they are evaluated:
+
+- completeness (does it find a solution)
+- optimality (finds the best solution)
+- time/space complexity (branch/depth factor, max path)
+
+There are 2 fundamental considerations for search problems:
+
+- Tree Search: revisit state (can inf loop, however mem efficient, used on Direct Acyclic Graphs (DAG))
+- Graph Search: keeps track of redundant states (avoids loops, can be very mem hungry)
+
+---
+
+Fun Fact: Public GPS signal released in 1983, GPS digital maps released in 1989 NAV 1000 and Mazda Enos Cosmo with the 1st built-in GPS (14% of car's price).
+
+![alt text](imgs/image-6.png)
+
+```
+
+## CS6515 AI - Search
+
+```{slide-grid}
+:grid: 1x2
+
+![alt text](imgs/image-5.png)
+
+![alt text](imgs/image-4.png)
+
+---
+
+![alt text](imgs/image-2.png)
+
+![alt text](imgs/image-3.png)
+```
+
+## CS6515 AI - Search
+
+```{slide-main}
+
+# Types of Search Algorithms
+
+**Informed/Uninformed**: heuristic vs no heuristic (a form of measurement to the goal (ie. distance)) 
+
+| Algorithm | Complete | Optimal | Info |
+| --- | --- | --- | --- |
+| Breath First Search | yes | yes{sup}`1` | no |
+| Uniform Cost Search / Dijkstra | yes | yes{sup}`2` | no |
+| Depth First Search | no | no | no |
+| Greedy Best First | no | no | yes |
+| A* | yes | yes | yes |
+
+1. only if steps all cost the same 2. only if step costs are positive
+
+```
+
+## CS6515 AI - Optimization
+
+
+```{slide-main}
+
+Similar to Search but the path to the goal does not matter. We care about finding the best state according to some objective function.
+
+There are 3 major categories for optimizations:
+
+1. Discrete State Search: finite steps (ex: how many bars do i need to hit these positions)
+
+   - Hill-Climb: explore neighbors for better value 
+   - Simulated Annealing: similar to Hill but can escape local maxima by accepting progressively less descents (temperature)
+   - Local Beam: keeps track of k-states and selects best overall
+   - Genetic: spawn many children and mutate for best result
+
+2. Continuous State Space: continuous real-value variables (ex: tune my kinematics to maximize mech adv)
+
+   - Gradient Ascent/Decent: 
+   - Newton-Raphson
+   - Convex Opti:
+
+3. Constrained and Adversarial
+
+   - Constraint Satisfaction: example multi-color problem
+   - Minimax: any multi-agent game (ex: chess)
+
+```
+
+## CS6515 AI - Opti - Hill Climb
+
+```{slide-main}
+
+Issues:
+- gets stuck in local maxima
+- ridge / plateaus
+
+
+Fixes:
+- Stochastic Climb: useful to preventing greedy local maxima
+- First Choice Climb: useful for when there are a lot of neighbors
+- Random Restart Climb: expensive but fixes all 3 issues
+
+
+![alt text](imgs/image-7.png)
+
+
+```
+
+## CS6515 AI - Opti - Simulated Annealing
+
+```{slide-main}
+
+Inspired by metallurgy—where heating metal lets its atoms move freely and slowly cooling it lets them settle into a strong, low-energy crystalline state. For minimization:
+
+- Always accept a move that reduces energy: $\Delta E < 0$.
+- For a move that increases energy ($\Delta E > 0$), accept it with probability $P = e^{-\Delta E/T}$.
+
+![alt text](imgs/image-10.png)
+
+```
+
+## CS6515 AI - Opti - Local Beam
+
+```{slide-main}
+
+Very similar to Hill Climb with First Choice Climb but for all steps that gets progressively less and less.
+
+![alt text](imgs/image-8.png)
 
 ```

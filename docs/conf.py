@@ -20,7 +20,7 @@ root_doc = "index"
 source_suffix = {".md": "markdown"}
 exclude_patterns = ["_build"]
 
-myst_enable_extensions = ["colon_fence", "deflist", "tasklist"]
+myst_enable_extensions = ["colon_fence", "deflist", "tasklist", "dollarmath"]
 
 html_title = project
 html_theme = "alabaster"
