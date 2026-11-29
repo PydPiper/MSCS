@@ -77,11 +77,11 @@ Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to hos
 
 ## Since then
 
-- Program launched with $2M grant which began with 5 classes piloting ~300 students offering students a means to achieve a Masters in CS for a total of $7,000!
+- Program launched with \$2M grant which began with 5 classes piloting ~300 students, offering students a means to achieve a Master's in CS for a total of \$7,000!
 - 2017 University Professional and Continuing Education Association (UPCEA) outstanding program award
 - 2017 OMSCS became self-sustaining (program covered all operation cost internally)
 - 2018 OMSCS added AI specialization (to existing: ML, Comp Sys, Robotics, Human-Computer Interaction)
-- 2020 OMSCS net income reached ~$13M
+- 2020 OMSCS net income reached ~\$13M
 - Over the years President Barack Obama praised OMSCS calling it a "game changer". Harvard Uni research posted evidence showing OMSCS single-handedly raised the number of MSCS graduates in the U.S. by 7%!
 - 2022 alone had 2k graduates
 - 2024 10th anniversary (same year I graduated!) with over 10,000 graduates in total
@@ -244,3 +244,7 @@ Very similar to Hill Climb with First Choice Climb but for all steps that gets p
 ![alt text](imgs/image-8.png)
 
 ```
+
+## CS6515 AI - Opti - Genetic
+
+```{slide-main}

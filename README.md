@@ -85,6 +85,20 @@ This text-only cell will shrink its font only if needed to fit.
 
 The number of cells must match the row and column count. Image-only cells scale the image to fit while preserving its aspect ratio; cells with an image and text reserve space for both.
 
+### Equations and currency
+
+MyST's `dollarmath` extension is enabled. Use single dollar signs for inline equations and double dollar signs for display equations:
+
+````md
+The change in energy is $\Delta E$.
+
+$$
+P = e^{-\Delta E/T}
+$$
+````
+
+Because dollar signs mark math, escape currency dollar signs with a backslash so they render as text. For example, write `\$2M` and `\$7,000`, not `$2M` or `$7,000`.
+
 Keep each slide as a `##` section in `docs/index.md`; you can split a large deck into additional Markdown files as the project grows.
 
 ## Preview locally
@@ -95,6 +109,16 @@ sphinx-build -b revealjs docs docs/_build/revealjs
 ```
 
 Open `docs/_build/revealjs/index.html` in a browser. On Windows PowerShell, use `python -m pip install .` and `python -m sphinx -b revealjs docs docs/_build/revealjs`. Some browsers restrict Reveal.js speaker view (`S`) when opened from `file://`, but the slides and local images can still be viewed directly.
+
+## Step through the 8-Queens genetic algorithm
+
+Run the solver's Tkinter interface with:
+
+```powershell
+python src\ai_8queen_genetic.py --gui
+```
+
+The board starts empty. Enter the population size, generation limit, and mutation rate, then select **Start / restart**. Use the **Member** dropdown to browse candidates, or **Show current generation best** to display the best one. The view shows the generation, candidate, fitness, and encoding on separate lines; diagonal conflicts are drawn in red. After stepping to an offspring, the encoding history shows parent, crossover, and mutation encodings: green values came from Parent A, while red values came from Parent B or were changed by mutation.
 
 ## Publish with GitHub Pages
 
