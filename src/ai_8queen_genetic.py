@@ -17,6 +17,7 @@ OffspringStep = tuple[
     tuple[bool, ...],
     int,
     int,
+    int,
 ]
 
 
@@ -123,92 +124,69 @@ class GeneticStepper:
     @property
     def best(self) -> Board:
         """Return the fittest candidate seen in the current generation."""
-        return max((*self.population, *self.offspring), key=fitness)
+        return max(self.population, key=fitness)
 
     @property
     def displayed_members(self) -> list[tuple[Board, OffspringStep | None]]:
-        """Return the members currently represented in the GUI."""
-        if not self.offspring:
-            return list(zip(self.population, self.population_lineage))
-
-        elite_indices = sorted(
-            range(len(self.population)),
-            key=lambda index: fitness(self.population[index]),
-            reverse=True,
-        )[:2]
-        members = [
-            (self.population[index], self.population_lineage[index])
-            for index in elite_indices
-        ]
-        members.extend(zip(self.offspring, self.offspring_lineage))
-        return members
+        """Return every member and its creation history for this generation."""
+        return list(zip(self.population, self.population_lineage))
 
     @property
     def displayed_generation(self) -> int:
         """Return the generation represented by ``displayed_members``."""
-        return self.generation + int(bool(self.offspring))
+        return self.generation
 
     @property
     def solved(self) -> bool:
         """Whether the current population contains a solution."""
         return conflicts(self.best) == 0
 
-    def step(self) -> OffspringStep | None:
-        """Create one child; return ``None`` when solved or out of generations."""
-        if self.solved:
-            return None
-        if not self.offspring and self.generation >= self.max_generations:
-            return None
+    def next_generation(self) -> bool:
+        """Create a full next population; return false when the run is finished."""
+        if self.solved or self.generation >= self.max_generations:
+            return False
 
-        if len(self.offspring) == self.population_size - 2:
-            if self.generation >= self.max_generations:
-                return None
-            elite_indices = sorted(
-                range(len(self.population)),
-                key=lambda index: fitness(self.population[index]),
-                reverse=True,
-            )[:2]
-            self.population = [
-                self.population[index] for index in elite_indices
-            ] + self.offspring
-            self.population_lineage = [
-                self.population_lineage[index] for index in elite_indices
-            ] + self.offspring_lineage
-            self.offspring = []
-            self.offspring_lineage = []
-            self.generation += 1
-            if self.solved:
-                return None
+        previous_population = self.population
+        next_population: list[Board] = []
+        next_lineage: list[OffspringStep] = []
 
-        parent_a_index = max(
-            (self.rng.randrange(len(self.population)) for _ in range(3)),
-            key=lambda index: fitness(self.population[index]),
-        )
-        parent_b_index = max(
-            (self.rng.randrange(len(self.population)) for _ in range(3)),
-            key=lambda index: fitness(self.population[index]),
-        )
-        parent_a = self.population[parent_a_index]
-        parent_b = self.population[parent_b_index]
-        crossed, parent_a_sources = _ordered_crossover_with_sources(
-            parent_a, parent_b, self.rng
-        )
-        child, swapped_columns = _mutate_with_details(
-            crossed, self.mutation_rate, self.rng
-        )
-        self.offspring.append(child)
-        self.last_step = (
-            parent_a,
-            parent_b,
-            crossed,
-            child,
-            swapped_columns,
-            parent_a_sources,
-            parent_a_index,
-            parent_b_index,
-        )
-        self.offspring_lineage.append(self.last_step)
-        return self.last_step
+        for _ in range(self.population_size):
+            parent_a_index = max(
+                (self.rng.randrange(self.population_size) for _ in range(3)),
+                key=lambda index: fitness(previous_population[index]),
+            )
+            parent_b_index = max(
+                (self.rng.randrange(self.population_size) for _ in range(3)),
+                key=lambda index: fitness(previous_population[index]),
+            )
+            parent_a = previous_population[parent_a_index]
+            parent_b = previous_population[parent_b_index]
+            crossed, parent_a_sources = _ordered_crossover_with_sources(
+                parent_a, parent_b, self.rng
+            )
+            child, swapped_columns = _mutate_with_details(
+                crossed, self.mutation_rate, self.rng
+            )
+            step: OffspringStep = (
+                parent_a,
+                parent_b,
+                crossed,
+                child,
+                swapped_columns,
+                parent_a_sources,
+                parent_a_index,
+                parent_b_index,
+                self.generation,
+            )
+            next_population.append(child)
+            next_lineage.append(step)
+
+        self.population = next_population
+        self.population_lineage = next_lineage
+        self.offspring = []
+        self.offspring_lineage = []
+        self.generation += 1
+        return True
 
 
 def solve_queens(
@@ -246,7 +224,7 @@ def solve_queens(
         if fitness(population[0]) == target_fitness:
             return population[0]
 
-        next_population = population[:2]
+        next_population: list[Board] = []
         while len(next_population) < population_size:
             parent_a, parent_b = (
                 max(
@@ -330,10 +308,19 @@ def launch_gui(
         info, textvariable=candidate_var, state="disabled", width=24
     )
     candidate_box.grid(row=8, column=1, padx=(8, 0), sticky="w")
+    generation_buttons = ttk.Frame(info)
+    generation_buttons.grid(row=9, column=0, columnspan=2, pady=(6, 10), sticky="w")
     best_button = ttk.Button(
-        info, text="Show current generation best", state="disabled"
+        generation_buttons, text="Show best member", state="disabled"
     )
-    best_button.grid(row=9, column=0, columnspan=2, pady=(6, 10), sticky="w")
+    best_button.grid(row=0, column=0, padx=(0, 8))
+    next_button = ttk.Button(
+        generation_buttons,
+        text="Next generation",
+        command=lambda: next_generation(),
+        state="disabled",
+    )
+    next_button.grid(row=0, column=1)
     ttk.Label(info, textvariable=fitness_var).grid(
         row=10, column=0, columnspan=2, sticky="w"
     )
@@ -343,7 +330,7 @@ def launch_gui(
     ttk.Label(info, textvariable=encoding_var, font=("Consolas", 12)).grid(
         row=12, column=0, columnspan=2, pady=(2, 8), sticky="w"
     )
-    ttk.Label(info, text="Encoding history (green = Parent A; red = Parent B; blue = mutation)").grid(
+    ttk.Label(info, text="Encoding history (green = Parent A; red = Parent B; purple = mutation)").grid(
         row=13, column=0, columnspan=2, pady=(4, 2), sticky="w"
     )
     details = tk.Text(
@@ -356,15 +343,9 @@ def launch_gui(
 
     stepper: GeneticStepper | None = None
 
-    def conflicting_columns(board: Board) -> set[int]:
-        marked: set[int] = set()
-        for first in range(size):
-            for second in range(first + 1, size):
-                if abs(board[first] - board[second]) == second - first:
-                    marked.update((first, second))
-        return marked
-
-    def draw_board(board: Board | None) -> None:
+    def draw_board(
+        board: Board | None, lineage: OffspringStep | None = None
+    ) -> None:
         board_canvas.delete("all")
         if board is None:
             for column in range(size):
@@ -383,7 +364,6 @@ def launch_gui(
                     )
             return
 
-        bad_columns = conflicting_columns(board)
         for row in range(size):
             for column in range(size):
                 x1 = label_margin + column * cell_size
@@ -409,13 +389,24 @@ def launch_gui(
                         fill="#e63946",
                         width=2,
                     )
+        swapped_columns = set(lineage[4] or ()) if lineage is not None else set()
+        parent_a_sources = lineage[5] if lineage is not None else ()
         for column, queen_row in enumerate(board):
+            queen_color = (
+                "#7b2cbf"
+                if column in swapped_columns
+                else "#16803c"
+                if parent_a_sources and parent_a_sources[column]
+                else "#c62828"
+                if parent_a_sources
+                else "#1d2733"
+            )
             board_canvas.create_text(
                 label_margin + (column + 0.5) * cell_size,
                 label_margin + (queen_row + 0.5) * cell_size,
                 text="Q",
                 font=("Segoe UI", max(16, cell_size // 2), "bold"),
-                fill="#d62828" if column in bad_columns else "#1d2733",
+                fill=queen_color,
             )
 
     def set_details(lines: Sequence[str]) -> None:
@@ -430,14 +421,9 @@ def launch_gui(
         details.delete("1.0", tk.END)
         details.tag_configure("parent_a", foreground="#16803c")
         details.tag_configure("parent_b", foreground="#c62828")
-        details.tag_configure("mutation", foreground="#1769d2", font=("Consolas", 10, "bold"))
+        details.tag_configure("mutation", foreground="#7b2cbf", font=("Consolas", 10, "bold"))
         if step is None:
-            message = (
-                "Initial generation; no parent history."
-                if stepper is None or stepper.displayed_generation == 0
-                else "Elite carried forward; no new creation this generation."
-            )
-            details.insert(tk.END, message + "\n")
+            details.insert(tk.END, "Initial generation; no parent history.\n")
         else:
             (
                 parent_a,
@@ -448,9 +434,9 @@ def launch_gui(
                 parent_a_sources,
                 parent_a_index,
                 parent_b_index,
+                parent_generation,
             ) = step
             mutation_columns = set(swapped or ())
-            parent_generation = stepper.displayed_generation - 1
 
             def insert_encoding(
                 title: str,
@@ -459,7 +445,7 @@ def launch_gui(
                 mutated: set[int] | None = None,
                 default_tag: str | None = None,
             ) -> None:
-                details.insert(tk.END, f"{title:<17}")
+                details.insert(tk.END, f"{title:<24}")
                 for index, value in enumerate(values):
                     tag = (
                         "mutation" if mutated and index in mutated
@@ -471,12 +457,12 @@ def launch_gui(
                     details.insert(tk.END, ", " if index < len(values) - 1 else "\n")
 
             insert_encoding(
-                f"Parent A (Gen {parent_generation}, Member {parent_a_index + 1}):",
+                f"Parent A [G{parent_generation} M{parent_a_index + 1}]:",
                 parent_a,
                 default_tag="parent_a",
             )
             insert_encoding(
-                f"Parent B (Gen {parent_generation}, Member {parent_b_index + 1}):",
+                f"Parent B [G{parent_generation} M{parent_b_index + 1}]:",
                 parent_b,
                 default_tag="parent_b",
             )
@@ -494,7 +480,7 @@ def launch_gui(
         message: str = "",
         lineage: OffspringStep | None = None,
     ) -> None:
-        draw_board(board)
+        draw_board(board, lineage)
         if board is None:
             generation_var.set("Generation: --/--")
             fitness_var.set("")
@@ -557,26 +543,30 @@ def launch_gui(
         )
         select_candidate(index)
 
-    def next_step() -> None:
+    def next_generation() -> None:
         if stepper is None:
             return
-        step = stepper.step()
-        update_candidate_choices()
-        if step is None:
-            if stepper.solved:
-                show_best()
-                status_var.set("A solution has been found.")
-            else:
-                status_var.set("Generation limit reached; start a new run to try again.")
-            next_button.configure(
-                state="disabled" if stepper.solved or stepper.generation >= stepper.max_generations else "normal"
+        if not stepper.next_generation():
+            status_var.set(
+                "A solution has been found."
+                if stepper.solved
+                else "Generation limit reached."
             )
+            next_button.configure(state="disabled")
             return
 
         update_candidate_choices()
-        select_candidate(len(stepper.displayed_members) - 1)
+        best_index = max(
+            range(len(stepper.displayed_members)),
+            key=lambda member_index: fitness(
+                stepper.displayed_members[member_index][0]
+            ),
+        )
+        select_candidate(best_index)
         if stepper.solved:
             status_var.set("A solution has been found in the current generation.")
+            next_button.configure(state="disabled")
+        elif stepper.generation >= stepper.max_generations:
             next_button.configure(state="disabled")
 
     def start_run() -> None:
@@ -604,9 +594,6 @@ def launch_gui(
 
     candidate_box.bind("<<ComboboxSelected>>", selected_candidate)
 
-    next_button = ttk.Button(info, text="Next offspring", command=next_step, state="disabled")
-    next_button.grid(row=16, column=0, columnspan=2, pady=(10, 0), sticky="w")
-
     draw_board(None)
     show_board(None)
     root.update_idletasks()
@@ -624,13 +611,13 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--size", type=int, default=8, help="board width and height")
     parser.add_argument(
-        "--population", type=int, default=10, help="number of candidates per generation"
+        "--population", type=int, default=25, help="number of candidates per generation"
     )
     parser.add_argument(
         "--generations", type=int, default=100, help="maximum generations to run"
     )
     parser.add_argument(
-        "--mutation-rate", type=float, default=0.15, help="probability of swapping two queens"
+        "--mutation-rate", type=float, default=0.75, help="probability of swapping two queens"
     )
     parser.add_argument("--seed", type=int, help="random seed for reproducible runs")
     parser.add_argument(

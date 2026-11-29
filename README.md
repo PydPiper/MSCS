@@ -110,16 +110,6 @@ sphinx-build -b revealjs docs docs/_build/revealjs
 
 Open `docs/_build/revealjs/index.html` in a browser. On Windows PowerShell, use `python -m pip install .` and `python -m sphinx -b revealjs docs docs/_build/revealjs`. Some browsers restrict Reveal.js speaker view (`S`) when opened from `file://`, but the slides and local images can still be viewed directly.
 
-## Step through the 8-Queens genetic algorithm
-
-Run the solver's Tkinter interface with:
-
-```powershell
-python src\ai_8queen_genetic.py --gui
-```
-
-The board starts empty. Enter the population size, generation limit, and mutation rate, then select **Start / restart**. The **Member** dropdown contains only members of the generation currently being built. Generation 0 members have no creation history; later members show their Parent A and Parent B by member number from the previous generation, followed by crossover and mutation encodings. The current member's history is shown when selected, and **Show current generation best** selects the fittest current member. Green values came from Parent A, red values from Parent B, and blue values were changed by mutation.
-
 ## Publish with GitHub Pages
 
 The workflow in `.github/workflows/pages.yml` builds and deploys the slides whenever you push to `main`. In the repository settings, open **Pages** and set **Build and deployment** to **GitHub Actions**. After the workflow finishes, the published deck URL appears in the Pages settings and in the workflow deployment.

@@ -248,3 +248,7 @@ Very similar to Hill Climb with First Choice Climb but for all steps that gets p
 ## CS6515 AI - Opti - Genetic
 
 ```{slide-main}
+
+
+
+```
