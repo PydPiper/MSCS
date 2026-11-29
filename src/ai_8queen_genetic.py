@@ -15,6 +15,8 @@ OffspringStep = tuple[
     Board,
     tuple[int, int] | None,
     tuple[bool, ...],
+    int,
+    int,
 ]
 
 
@@ -124,6 +126,29 @@ class GeneticStepper:
         return max((*self.population, *self.offspring), key=fitness)
 
     @property
+    def displayed_members(self) -> list[tuple[Board, OffspringStep | None]]:
+        """Return the members currently represented in the GUI."""
+        if not self.offspring:
+            return list(zip(self.population, self.population_lineage))
+
+        elite_indices = sorted(
+            range(len(self.population)),
+            key=lambda index: fitness(self.population[index]),
+            reverse=True,
+        )[:2]
+        members = [
+            (self.population[index], self.population_lineage[index])
+            for index in elite_indices
+        ]
+        members.extend(zip(self.offspring, self.offspring_lineage))
+        return members
+
+    @property
+    def displayed_generation(self) -> int:
+        """Return the generation represented by ``displayed_members``."""
+        return self.generation + int(bool(self.offspring))
+
+    @property
     def solved(self) -> bool:
         """Whether the current population contains a solution."""
         return conflicts(self.best) == 0
@@ -131,6 +156,8 @@ class GeneticStepper:
     def step(self) -> OffspringStep | None:
         """Create one child; return ``None`` when solved or out of generations."""
         if self.solved:
+            return None
+        if not self.offspring and self.generation >= self.max_generations:
             return None
 
         if len(self.offspring) == self.population_size - 2:
@@ -153,13 +180,16 @@ class GeneticStepper:
             if self.solved:
                 return None
 
-        parent_a, parent_b = (
-            max(
-                (self.rng.choice(self.population) for _ in range(3)),
-                key=fitness,
-            )
-            for _ in range(2)
+        parent_a_index = max(
+            (self.rng.randrange(len(self.population)) for _ in range(3)),
+            key=lambda index: fitness(self.population[index]),
         )
+        parent_b_index = max(
+            (self.rng.randrange(len(self.population)) for _ in range(3)),
+            key=lambda index: fitness(self.population[index]),
+        )
+        parent_a = self.population[parent_a_index]
+        parent_b = self.population[parent_b_index]
         crossed, parent_a_sources = _ordered_crossover_with_sources(
             parent_a, parent_b, self.rng
         )
@@ -174,6 +204,8 @@ class GeneticStepper:
             child,
             swapped_columns,
             parent_a_sources,
+            parent_a_index,
+            parent_b_index,
         )
         self.offspring_lineage.append(self.last_step)
         return self.last_step
@@ -393,23 +425,32 @@ def launch_gui(
             details.insert(tk.END, line + "\n")
         details.configure(state="disabled")
 
-    def set_encoding_history(
-        board: Board, step: OffspringStep | None = None
-    ) -> None:
+    def set_encoding_history(step: OffspringStep | None) -> None:
         details.configure(state="normal")
         details.delete("1.0", tk.END)
         details.tag_configure("parent_a", foreground="#16803c")
         details.tag_configure("parent_b", foreground="#c62828")
         details.tag_configure("mutation", foreground="#1769d2", font=("Consolas", 10, "bold"))
         if step is None:
-            details.insert(tk.END, f"{'Candidate:':<17}")
-            details.insert(
-                tk.END, ", ".join(f"{value + 1:2d}" for value in board)
+            message = (
+                "Initial generation; no parent history."
+                if stepper is None or stepper.displayed_generation == 0
+                else "Elite carried forward; no new creation this generation."
             )
-            details.insert(tk.END, "\n")
+            details.insert(tk.END, message + "\n")
         else:
-            parent_a, parent_b, crossed, child, swapped, parent_a_sources = step
+            (
+                parent_a,
+                parent_b,
+                crossed,
+                child,
+                swapped,
+                parent_a_sources,
+                parent_a_index,
+                parent_b_index,
+            ) = step
             mutation_columns = set(swapped or ())
+            parent_generation = stepper.displayed_generation - 1
 
             def insert_encoding(
                 title: str,
@@ -429,8 +470,16 @@ def launch_gui(
                     details.insert(tk.END, f"{value + 1:2d}", tag or ())
                     details.insert(tk.END, ", " if index < len(values) - 1 else "\n")
 
-            insert_encoding("Parent A:", parent_a, default_tag="parent_a")
-            insert_encoding("Parent B:", parent_b, default_tag="parent_b")
+            insert_encoding(
+                f"Parent A (Gen {parent_generation}, Member {parent_a_index + 1}):",
+                parent_a,
+                default_tag="parent_a",
+            )
+            insert_encoding(
+                f"Parent B (Gen {parent_generation}, Member {parent_b_index + 1}):",
+                parent_b,
+                default_tag="parent_b",
+            )
             insert_encoding("Crossover:", crossed, source_a=parent_a_sources)
             insert_encoding(
                 "After mutation:",
@@ -457,7 +506,7 @@ def launch_gui(
         if stepper is None:
             return
         generation_var.set(
-            f"Generation: {stepper.generation}/{stepper.max_generations}"
+            f"Generation: {stepper.displayed_generation}/{stepper.max_generations}"
         )
         count = conflicts(board)
         fitness_var.set(
@@ -466,65 +515,47 @@ def launch_gui(
         )
         encoding_var.set(", ".join(str(row + 1) for row in board))
         status_var.set(message)
-        set_encoding_history(board, lineage)
+        set_encoding_history(lineage)
 
     def selected_candidate(_event: object | None = None) -> None:
         if _event is None or stepper is None or not candidate_var.get():
             return
-        candidate_type, candidate_number = candidate_var.get().rsplit(" ", 1)
-        index = int(candidate_number) - 1
-        if candidate_type == "Member" and 0 <= index < len(stepper.population):
-            show_board(
-                stepper.population[index],
-                lineage=stepper.population_lineage[index],
-            )
-        elif candidate_type == "Offspring" and 0 <= index < len(stepper.offspring):
-            show_board(
-                stepper.offspring[index],
-                lineage=stepper.offspring_lineage[index],
-            )
+        index = int(candidate_var.get().rsplit(" ", 1)[1]) - 1
+        members = stepper.displayed_members
+        if 0 <= index < len(members):
+            board, lineage = members[index]
+            show_board(board, lineage=lineage)
 
     def update_candidate_choices() -> None:
         if stepper is None:
             return
         candidate_box.configure(
-            values=(
-                *(f"Member {index}" for index in range(1, len(stepper.population) + 1)),
-                *(f"Offspring {index}" for index in range(1, len(stepper.offspring) + 1)),
+            values=tuple(
+                f"Member {index}"
+                for index in range(1, len(stepper.displayed_members) + 1)
             )
         )
 
     def select_candidate(
-        board: Board,
-        label: str,
-        lineage: OffspringStep | None,
+        index: int,
     ) -> None:
         if stepper is None:
             return
-        candidate_var.set(label)
+        board, lineage = stepper.displayed_members[index]
+        candidate_var.set(f"Member {index + 1}")
         show_board(board, lineage=lineage)
 
     def show_best() -> None:
         if stepper is None:
             return
         update_candidate_choices()
-        candidates = [
-            (
-                board,
-                f"Member {index + 1}",
-                stepper.population_lineage[index],
-            )
-            for index, board in enumerate(stepper.population)
-        ] + [
-            (
-                board,
-                f"Offspring {index + 1}",
-                stepper.offspring_lineage[index],
-            )
-            for index, board in enumerate(stepper.offspring)
-        ]
-        best_board, label, lineage = max(candidates, key=lambda item: fitness(item[0]))
-        select_candidate(best_board, label, lineage)
+        index = max(
+            range(len(stepper.displayed_members)),
+            key=lambda member_index: fitness(
+                stepper.displayed_members[member_index][0]
+            ),
+        )
+        select_candidate(index)
 
     def next_step() -> None:
         if stepper is None:
@@ -542,9 +573,8 @@ def launch_gui(
             )
             return
 
-        _, _, _, child, _, _ = step
-        candidate_var.set(f"Offspring {len(stepper.offspring)}")
-        show_board(child, lineage=step)
+        update_candidate_choices()
+        select_candidate(len(stepper.displayed_members) - 1)
         if stepper.solved:
             status_var.set("A solution has been found in the current generation.")
             next_button.configure(state="disabled")
@@ -570,11 +600,7 @@ def launch_gui(
         candidate_var.set("Member 1")
         best_button.configure(state="normal", command=show_best)
         next_button.configure(state="normal")
-        show_board(
-            stepper.population[0],
-            "Population created. Select a member or step to the next offspring.",
-            stepper.population_lineage[0],
-        )
+        show_board(stepper.population[0], lineage=stepper.population_lineage[0])
 
     candidate_box.bind("<<ComboboxSelected>>", selected_candidate)
 

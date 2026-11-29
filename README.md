@@ -118,7 +118,7 @@ Run the solver's Tkinter interface with:
 python src\ai_8queen_genetic.py --gui
 ```
 
-The board starts empty. Enter the population size, generation limit, and mutation rate, then select **Start / restart**. Use the **Member** dropdown to browse candidates, or **Show current generation best** to display the best one. The view shows the generation, candidate, fitness, and encoding on separate lines; diagonal conflicts are drawn in red. After stepping to an offspring, the encoding history shows parent, crossover, and mutation encodings: green values came from Parent A, while red values came from Parent B or were changed by mutation.
+The board starts empty. Enter the population size, generation limit, and mutation rate, then select **Start / restart**. The **Member** dropdown contains only members of the generation currently being built. Generation 0 members have no creation history; later members show their Parent A and Parent B by member number from the previous generation, followed by crossover and mutation encodings. The current member's history is shown when selected, and **Show current generation best** selects the fittest current member. Green values came from Parent A, red values from Parent B, and blue values were changed by mutation.
 
 ## Publish with GitHub Pages
 
