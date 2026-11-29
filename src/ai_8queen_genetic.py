@@ -311,7 +311,7 @@ def launch_gui(
     ttk.Label(info, textvariable=encoding_var, font=("Consolas", 12)).grid(
         row=12, column=0, columnspan=2, pady=(2, 8), sticky="w"
     )
-    ttk.Label(info, text="Encoding history (green = Parent A; red = Parent B / mutation)").grid(
+    ttk.Label(info, text="Encoding history (green = Parent A; red = Parent B; blue = mutation)").grid(
         row=13, column=0, columnspan=2, pady=(4, 2), sticky="w"
     )
     details = tk.Text(
@@ -400,10 +400,13 @@ def launch_gui(
         details.delete("1.0", tk.END)
         details.tag_configure("parent_a", foreground="#16803c")
         details.tag_configure("parent_b", foreground="#c62828")
-        details.tag_configure("mutation", foreground="#c62828", font=("Consolas", 10, "bold"))
+        details.tag_configure("mutation", foreground="#1769d2", font=("Consolas", 10, "bold"))
         if step is None:
-            details.insert(tk.END, "No parent history for this candidate.\n")
-            details.insert(tk.END, f"Candidate: {_format_encoding(board)}\n")
+            details.insert(tk.END, f"{'Candidate:':<17}")
+            details.insert(
+                tk.END, ", ".join(f"{value + 1:2d}" for value in board)
+            )
+            details.insert(tk.END, "\n")
         else:
             parent_a, parent_b, crossed, child, swapped, parent_a_sources = step
             mutation_columns = set(swapped or ())
@@ -415,7 +418,7 @@ def launch_gui(
                 mutated: set[int] | None = None,
                 default_tag: str | None = None,
             ) -> None:
-                details.insert(tk.END, f"{title}: [")
+                details.insert(tk.END, f"{title:<17}")
                 for index, value in enumerate(values):
                     tag = (
                         "mutation" if mutated and index in mutated
@@ -423,26 +426,18 @@ def launch_gui(
                         else "parent_b" if source_a is not None
                         else default_tag
                     )
-                    details.insert(tk.END, str(value + 1), tag or ())
-                    details.insert(tk.END, ", " if index < len(values) - 1 else "")
-                details.insert(tk.END, "]\n")
+                    details.insert(tk.END, f"{value + 1:2d}", tag or ())
+                    details.insert(tk.END, ", " if index < len(values) - 1 else "\n")
 
-            insert_encoding("Parent A", parent_a, default_tag="parent_a")
-            insert_encoding("Parent B", parent_b, default_tag="parent_b")
-            insert_encoding("Crossover", crossed, source_a=parent_a_sources)
+            insert_encoding("Parent A:", parent_a, default_tag="parent_a")
+            insert_encoding("Parent B:", parent_b, default_tag="parent_b")
+            insert_encoding("Crossover:", crossed, source_a=parent_a_sources)
             insert_encoding(
-                "After mutation",
+                "After mutation:",
                 child,
                 source_a=parent_a_sources,
                 mutated=mutation_columns,
             )
-            if swapped:
-                details.insert(
-                    tk.END,
-                    f"Mutation swapped columns {swapped[0] + 1} and {swapped[1] + 1}.\n",
-                )
-            else:
-                details.insert(tk.END, "No mutation this step.\n")
         details.configure(state="disabled")
 
     def show_board(
@@ -591,10 +586,6 @@ def launch_gui(
     root.update_idletasks()
     root.geometry(f"{root.winfo_reqwidth()}x{root.winfo_reqheight()}")
     root.mainloop()
-
-
-def _format_encoding(board: Board) -> str:
-    return "[" + ", ".join(str(row + 1) for row in board) + "]"
 
 
 def print_board(board: Sequence[int]) -> None:
