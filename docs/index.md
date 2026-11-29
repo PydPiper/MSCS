@@ -190,9 +190,8 @@ There are 3 major categories for optimizations:
 
 2. Continuous State Space: continuous real-value variables (ex: tune my kinematics to maximize mech adv)
 
-   - Gradient Ascent/Decent: 
-   - Newton-Raphson
-   - Convex Opti:
+   - Gradient Ascent/Decent: as the name implies it computes the gradient of a function (1st order partial derivative)
+   - Newton-Raphson: dynamically adjusting step sizes via Hessian (2nd order partial derivative)
 
 3. Constrained and Adversarial
 
@@ -254,4 +253,67 @@ Genetic Algorithms work by spawning a bunch of random children, then performing 
 ![alt text](imgs/image-9.png)
 
 ```
+
+## CS6515 AI - Opti - Gradient Descent
+
+
+````{slide-main}
+
+$x' = x - l * \grad f(x)$
+
+```python
+import math
+
+def gradient_descent_on_sin(start, learning_rate=0.1, steps=100):
+    """Minimize sin(x) using gradient descent; return each (x, sin(x))."""
+    x = start
+    history = []
+
+    for _ in range(steps):
+        history.append((x, math.sin(x)))
+        gradient = math.cos(x)  # Derivative of sin(x)
+        x -= learning_rate * gradient
+
+    history.append((x, math.sin(x)))
+    return history
+
+
+history = gradient_descent_on_sin(start=0.0, learning_rate=0.1)
+
+for step, (x, value) in enumerate(history[::20]):
+    print(f"step {step * 20:3}: x={x:.4f}, sin(x)={value:.6f}")
+```
+
+```
+step   0: x=0.0000, sin(x)=0.000000
+step  20: x=-1.3197, sin(x)=-0.968637
+step  40: x=-1.5401, sin(x)=-0.999528
+step  60: x=-1.5671, sin(x)=-0.999993
+step  80: x=-1.5703, sin(x)=-1.000000
+step 100: x=-1.5707, sin(x)=-1.000000
+```
+
+````
+
+## CS6515 AI - Opti - Newton-Raphson
+
+
+```{slide-main}
+
+```
+
+## CS6515 AI - Opti - Constraint Satisfaction
+
+
+```{slide-main}
+
+```
+
+## CS6515 AI - Opti - Minimax
+
+
+```{slide-main}
+
+```
+
 
