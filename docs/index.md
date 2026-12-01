@@ -257,9 +257,14 @@ Genetic Algorithms work by spawning a bunch of random children, then performing 
 ## CS6515 AI - Opti - Gradient Descent
 
 
-````{slide-main}
+````{slide-grid}
+:grid: 1x2
 
-Gradient Descent boils down to a simple equations: $x' = x - \eta \nabla f(x)$ where the input $x$ is updated by the gradient (1st order partial derivative of the function f with respect to x) multiplied by some learning rate $\eta$.
+Gradient Descent boils down to a simple linear approximation of the real function we are trying to represent: 
+
+$x' = x - \eta \nabla f(x)$ 
+
+where the input $x$ is updated by the gradient (1st order partial derivative of the function f with respect to x) multiplied by some learning rate $\eta$.
 
 ```python
 import math
@@ -293,6 +298,9 @@ step  80: x=-1.5703, sin(x)=-1.000000
 step 100: x=-1.5707, sin(x)=-1.000000
 ```
 
+---
+
+![alt text](imgs/image-12.png)
 ````
 
 ## CS6515 AI - Opti - Newton-Raphson
@@ -300,12 +308,29 @@ step 100: x=-1.5707, sin(x)=-1.000000
 
 ```{slide-main}
 
+Classic Newton Raphson is a root finding method at a given point:
+
+$x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}$
+
+We don't really care about finding a random root, we want to find the global min root (optimization):
+
+$x_{n+1}=x_n-\frac{f'(x_n)}{f''(x_n)}$
+
+What's interesting is that this is the same concept used in nonlinear FEA, where we are minimizing total potential energy (finding the root where the residual energy is zero)
+
+
+![alt text](imgs/image-11.png)
+
 ```
 
 ## CS6515 AI - Opti - Constraint Satisfaction
 
 
 ```{slide-main}
+
+
+
+![alt text](imgs/image-13.png)
 
 ```
 

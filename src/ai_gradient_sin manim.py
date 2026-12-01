@@ -1,10 +1,11 @@
 """Compare gradient-descent learning rates with Manim.
 
 Run from the repository root with:
-    python "src/ai_gradient_sin copy.py"
+    python "src/ai_gradient_sin manim.py"
 """
 
 import math
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -167,14 +168,24 @@ class GradientDescentRates(Scene):
         self.wait(5)
 
 if __name__ == '__main__':
+    project_root = Path(__file__).resolve().parent.parent
+    media_dir = project_root / "media"
     subprocess.run(
         [
             sys.executable,
             "-m",
             "manim",
+            "--media_dir",
+            str(media_dir),
             # "-pql",
             str(Path(__file__).resolve()),
             "GradientDescentRates",
         ],
-        check=False,
+        cwd=project_root,
+        check=True,
     )
+    partial_root = media_dir / "videos" / Path(__file__).stem
+    for partial_dir in partial_root.glob(
+        "*/partial_movie_files/GradientDescentRates"
+    ):
+        shutil.rmtree(partial_dir)
