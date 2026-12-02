@@ -23,6 +23,19 @@ TABLE OF CONTENTS
 2. **AI Fundamentals**
 
    An overview of the basics.
+
+3. **AI Class**
+
+   Search.
+   
+4. **AI Class**
+
+   Optimization.
+   
+5. **OMSCS Pro/Con**
+
+   Retrospective.
+   
 ```
 
 ## Preface - What led up to OMSCS
@@ -64,7 +77,7 @@ TABLE OF CONTENTS
 - The challenge
 ```
 
-## The Raise of Online Masters Programs
+## The Rise of OMS Programs
 
 ```{slide-header}
 :name: index-1
@@ -112,7 +125,13 @@ RL - (AI+ML plus) goal-oriented learning (exploration vs exploitation)
 
 ```
 
-## CS6515 AI - Search
+## Search
+
+```{slide-header}
+:name: index-3
+
+CS6515 AI - Search
+```
 
 ```{slide-grid}
 :grid: 1x2
@@ -136,7 +155,12 @@ Fun Fact: Public GPS signal released in 1983, GPS digital maps released in 1989 
 
 ```
 
-## CS6515 AI - Search
+## Search
+
+```{slide-header}
+
+CS6515 AI - Search
+```
 
 ```{slide-grid}
 :grid: 1x2
@@ -152,7 +176,12 @@ Fun Fact: Public GPS signal released in 1983, GPS digital maps released in 1989 
 ![alt text](imgs/image-3.png)
 ```
 
-## CS6515 AI - Search
+## Search
+
+```{slide-header}
+
+CS6515 AI - Search
+```
 
 ```{slide-main}
 
@@ -172,8 +201,13 @@ Fun Fact: Public GPS signal released in 1983, GPS digital maps released in 1989 
 
 ```
 
-## CS6515 AI - Optimization
+## Optimization
 
+```{slide-header}
+:name: index-4
+
+CS6515 AI - Optimization
+```
 
 ```{slide-main}
 
@@ -200,7 +234,11 @@ There are 3 major categories for optimizations:
 
 ```
 
-## CS6515 AI - Opti - Hill Climb
+## Hill Climb
+
+```{slide-header}
+CS6515 AI - Optimization
+```
 
 ```{slide-main}
 
@@ -220,7 +258,11 @@ Fixes:
 
 ```
 
-## CS6515 AI - Opti - Simulated Annealing
+## Simulated Annealing
+
+```{slide-header}
+CS6515 AI - Optimization
+```
 
 ```{slide-main}
 
@@ -234,7 +276,11 @@ $\Delta E < 0$.
 
 ```
 
-## CS6515 AI - Opti - Local Beam
+## Local Beam
+
+```{slide-header}
+CS6515 AI - Optimization
+```
 
 ```{slide-main}
 
@@ -244,18 +290,27 @@ Very similar to Hill Climb with First Choice Climb but for all steps that gets p
 
 ```
 
-## CS6515 AI - Opti - Genetic
+## Genetic
+
+```{slide-header}
+CS6515 AI - Optimization
+```
 
 ```{slide-main}
 
 Genetic Algorithms work by spawning a bunch of random children, then performing a cross-over followed by some genetic mutation to yield new children to evolve from. There is a fitness function which measures how likely the child should survive until a solution is reached.
 
+Pick a block on Parent A, cyclicly fill in the rest from Parent B yield cross over, then mutate.
+
 ![alt text](imgs/image-9.png)
 
 ```
 
-## CS6515 AI - Opti - Gradient Descent
+## Gradient Descent
 
+```{slide-header}
+CS6515 AI - Optimization
+```
 
 ````{slide-grid}
 :grid: 1x2
@@ -303,8 +358,11 @@ step 100: x=-1.5707, sin(x)=-1.000000
 ![alt text](imgs/image-12.png)
 ````
 
-## CS6515 AI - Opti - Newton-Raphson
+## Newton-Raphson
 
+```{slide-header}
+CS6515 AI - Optimization
+```
 
 ```{slide-main}
 
@@ -323,21 +381,56 @@ What's interesting is that this is the same concept used in nonlinear FEA, where
 
 ```
 
-## CS6515 AI - Opti - Constraint Satisfaction
+## Constraint Satisfaction
+
+```{slide-header}
+CS6515 AI - Optimization
+```
+
+```{slide-grid}
+:grid: 1x1
 
 
-```{slide-main}
-
-
-
-![alt text](imgs/image-13.png)
+![alt text](imgs/image-15.png)
 
 ```
 
-## CS6515 AI - Opti - Minimax
+## Minimax
+
+```{slide-header}
+CS6515 AI - Optimization
+```
+
+```{slide-grid}
+:grid: 1x1
 
 
-```{slide-main}
+![alt text](imgs/image-14.png)
 
 ```
 
+## OMSCS Pro/Con
+
+```{slide-header}
+:name: index-5
+
+OMSCS Pro/Con
+```
+
+```{slide-grid}
+:grid: 1x2
+
+- Value / Cost = inf
+- Highly specialized (all classes were focused)
+- Great cross-pollination
+- Foundational understanding of AI
+- virtual: ability to take while working, flexible on watching lectures
+
+---
+
+- 3 years of no life
+- taking tests after 10 years out of school was tough
+- relearning how to study / memorize
+- virtual: there were meet-ups and zoom but just not the same as in-class experience
+
+```
