@@ -130,26 +130,26 @@ class GradientDescentVsNewton(Scene):
             heading.move_to([center_x, 2.45, 0])
             if index == 0:
                 formula = MarkupText(
-                    "x<sub>n+1</sub> = x<sub>n</sub> - "
+                    "x<sub>n+1</sub> = x<sub>n</sub> − "
                     "η cos(x<sub>n</sub>)",
                     font_size=30,
                 )
             else:
                 prefix = MarkupText(
-                    "x<sub>n+1</sub> = x<sub>n</sub> -", font_size=30
+                    "x<sub>n+1</sub> = x<sub>n</sub> −", font_size=30
                 )
-                numerator = MarkupText("cos(x<sub>n</sub>)", font_size=25)
-                denominator = MarkupText("-sin(x<sub>n</sub>)", font_size=25)
+                numerator = MarkupText("cos(x<sub>n</sub>)", font_size=30)
+                denominator = MarkupText("−sin(x<sub>n</sub>)", font_size=30)
                 fraction_bar = Line(
                     [-0.5, 0, 0],
                     [0.5, 0, 0],
                     color=WHITE,
                     stroke_width=2,
-                ).set_width(max(numerator.width, denominator.width) + 0.1)
+                ).set_width(max(numerator.width, denominator.width) + 0.25)
                 fraction = VGroup(numerator, fraction_bar, denominator).arrange(
-                    DOWN, buff=0.025
+                    DOWN, buff=0.04
                 )
-                formula = VGroup(prefix, fraction).arrange(RIGHT, buff=0.08)
+                formula = VGroup(prefix, fraction).arrange(RIGHT, buff=0.12)
             formula.scale_to_fit_width(4.9)
             formula.next_to(heading, DOWN, buff=0.1)
             approximation_label = Text(

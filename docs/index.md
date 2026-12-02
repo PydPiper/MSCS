@@ -30,13 +30,13 @@ TABLE OF CONTENTS
 ```{slide-grid}
 :grid: 1x2
 
-- I graduated in with a Mechanical Engineering degree in 2011
+- Undergrad in Mechanical Engineering (2011)
 - CAS Effectivity lookup (VBA)
-- Early mockup of DE digital thread (NAME)
+- Early mockup of DE digital thread
 - Laminate family checker (VBA)
 - **UW Python Cert 2017 (started in 2010)**
 - FEADMSNF (FEADMS neutral file writer - Jim Walsh philosophy)
-- npy - Nastran Pre/Post
+- npy - Nastran Pre/Post (2018)
 - pylightxl OSS (PyCon US and PythonBytes.FM featured)
 - pySDIO - IAS/FEADMS file format
 - NMA modular analysis templates (explicit bite size checks parallel run on HPC)
@@ -73,7 +73,7 @@ PROGRAM ORIGINS
 ```
 
 ```{slide-main}
-Started in 2014 as a joint effort between Georgia Tech, Udacity, and AT&T to host the first university-accredited MSCS program at a fraction of the cost of a traditional residential program.
+Started in 2014 as a joint effort between Georgia Tech, Udacity (Accenture), and AT&T to host the first university-accredited MSCS program at a fraction of the cost of a traditional residential program.
 
 ## Since then
 
@@ -125,7 +125,7 @@ Before talking about AI algorithms we should level set how they are evaluated:
 
 There are 2 fundamental considerations for search problems:
 
-- Tree Search: revisit state (can inf loop, however mem efficient, used on Direct Acyclic Graphs (DAG))
+- Tree Search: memory efficient but can run into inf loop (used on Direct Acyclic Graphs (DAG))
 - Graph Search: keeps track of redundant states (avoids loops, can be very mem hungry)
 
 ---
@@ -163,7 +163,7 @@ Fun Fact: Public GPS signal released in 1983, GPS digital maps released in 1989 
 | Algorithm | Complete | Optimal | Info |
 | --- | --- | --- | --- |
 | Breath First Search | yes | yes{sup}`1` | no |
-| Uniform Cost Search / Dijkstra | yes | yes{sup}`2` | no |
+| Uniform Cost Search / Dijkstra | yes | yes{sup}`2` | no-ish |
 | Depth First Search | no | no | no |
 | Greedy Best First | no | no | yes |
 | A* | yes | yes | yes |
